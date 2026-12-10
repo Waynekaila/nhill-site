@@ -32,7 +32,7 @@ FILES = {
            "essai": "free-trial.html", "faq": "faq.html", "contact": "contact.html",
            "mentions": "legal-notice.html", "confidentialite": "privacy.html", "conditions": "terms.html"},
 }
-NAV = ["fonctions", "tarifs", "essai", "faq", "contact"]
+NAV = ["fonctions", "tarifs", "essai", "contact"]
 
 T = {
     "fr": {
