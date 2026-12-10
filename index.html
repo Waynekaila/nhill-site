@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhill — gestion commerciale et caisse pour commerces et PME</title>
+<meta name="description" content="Nhill réunit la caisse, les factures, le stock et les paiements des indépendants, commerces et PME. Essai accompagné de 30 jours, gratuit et sans engagement.">
+<meta property="og:title" content="Nhill — vos ventes, votre stock et votre caisse, au clair">
+<meta property="og:description" content="Logiciel de gestion commerciale et de caisse : Nhill Business et Nhill POS. Essai accompagné de 30 jours.">
+<meta property="og:image" content="assets/img/business-tableau-de-bord.webp">
+<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#173F5F">
+<link rel="icon" href="assets/img/nhill-mark.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Plex Sans";src:url(assets/fonts/IBMPlexSans-Regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex Sans";src:url(assets/fonts/IBMPlexSans-Medium.woff) format("woff");font-weight:500;font-display:swap}
+@font-face{font-family:"Plex Sans";src:url(assets/fonts/IBMPlexSans-SemiBold.woff) format("woff");font-weight:600;font-display:swap}
+@font-face{font-family:"Plex Sans";src:url(assets/fonts/IBMPlexSans-Bold.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(assets/fonts/IBMPlexMono-Regular.woff) format("woff");font-weight:400;font-display:swap}
+
+:root{
+  --nuit:#173F5F; --nuit-2:#0F2A40; --encre:#14181F; --ardoise:#4A5563;
+  --brume:#EEF3F6; --ligne:#D3DCE4; --vert:#1A6E4C; --blanc:#FFFFFF;
+  --sans:"Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Plex Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --w:1180px; --r:10px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--encre);background:var(--blanc)}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--nuit)}
+:focus-visible{outline:3px solid #2D6A8F;outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 28px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--blanc);padding:8px 14px;z-index:20}
+.skip:focus{left:8px}
+
+/* En-tête */
+.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.scrolled{border-bottom-color:var(--ligne)}
+.top .wrap{display:flex;align-items:center;gap:32px;height:68px}
+.top .logo img{height:34px;width:auto}
+.top nav{display:flex;gap:26px;margin-left:auto}
+.top nav a{color:var(--ardoise);text-decoration:none;font-size:15px;font-weight:500}
+.top nav a:hover{color:var(--encre)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 16px/1 var(--sans);text-decoration:none;padding:15px 22px;border-radius:8px;border:1.5px solid var(--nuit);transition:background .15s,color .15s,transform .15s}
+.btn-plein{background:var(--nuit);color:var(--blanc)}
+.btn-plein:hover{background:var(--nuit-2);border-color:var(--nuit-2)}
+.btn-ligne{color:var(--nuit);background:transparent}
+.btn-ligne:hover{background:var(--brume)}
+.btn-sm{padding:11px 16px;font-size:15px}
+.btn svg{width:18px;height:18px}
+
+/* Héros */
+.hero{padding:72px 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:start}
+.sur{font:500 13px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ardoise);margin:0 0 18px}
+h1{font-size:clamp(40px,5.4vw,66px);line-height:1.02;letter-spacing:-.025em;font-weight:600;margin:0 0 24px}
+h1 .ligne2{color:var(--nuit)}
+.hero .intro{font-size:19px;color:var(--ardoise);max-width:34em;margin:0 0 32px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.precis{font-size:14.5px;color:var(--ardoise);margin:0;max-width:36em}
+.precis strong{color:var(--encre);font-weight:600}
+.plateformes{display:flex;flex-wrap:wrap;gap:8px 18px;margin:36px 0 72px;padding:0;list-style:none;font:13px/1.4 var(--mono);color:var(--ardoise)}
+.plateformes li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--vert);margin-right:8px;vertical-align:2px}
+
+/* Signature : le ticket qui sort de l'imprimante */
+.caisse{position:relative;background:var(--nuit);border-radius:18px 18px 0 0;padding:26px 30px 26px;margin-top:6px}
+.caisse .bouche{height:14px;border-radius:7px;background:var(--nuit-2);box-shadow:inset 0 2px 4px rgba(0,0,0,.45);position:relative;z-index:2}
+.caisse .legende{position:absolute;right:30px;top:-24px;font:12px/1 var(--mono);color:var(--ardoise)}
+.ticket{position:relative;z-index:1;margin:-7px auto 0;width:min(100%,344px);background:var(--blanc);color:#1d232c;
+  font:12.4px/1.5 var(--mono);padding:22px 18px 30px;box-shadow:0 18px 36px rgba(8,22,36,.35);
+  clip-path:polygon(0 0,100% 0,100% 100%,0 100%);
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,radial-gradient(circle at 6px 0,transparent 5.5px,#000 6px) bottom/12px 8px repeat-x;
+          mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,radial-gradient(circle at 6px 0,transparent 5.5px,#000 6px) bottom/12px 8px repeat-x}
+@media (prefers-reduced-motion:no-preference){
+  .js .ticket{animation:impression 2.6s cubic-bezier(.3,.05,.25,1) .35s both}
+  @keyframes impression{from{clip-path:polygon(0 0,100% 0,100% 0,0 0);transform:translateY(-62%)}to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transform:none}}
+}
+.t-c{text-align:center}
+.t-b{font-weight:400;color:#000}
+.t-sep{border:0;border-top:1px dashed #9aa4b1;margin:10px 0}
+.t-l{display:flex;justify-content:space-between;gap:10px}
+.t-l span{white-space:nowrap}
+.t-tot{font-size:14px;color:#000;margin-top:4px}
+.t-dgi{border:1px solid #1d232c;padding:9px 10px 10px;margin:12px 0 10px}
+.t-dgi .titre{text-align:center;font-size:11.5px;margin-bottom:6px}
+.t-dgi .corps{display:grid;grid-template-columns:1fr 64px;gap:10px;align-items:start;font-size:11px;line-height:1.45}
+.t-dgi img{width:64px;height:64px;image-rendering:pixelated}
+.t-note{font-size:10.6px;color:#4b5563}
+.etiquette-exemple{margin:18px auto 0;width:min(100%,344px);font:12px/1.5 var(--mono);color:#B9C9D6}
+
+/* Sections */
+section{scroll-margin-top:80px}
+.bloc{padding:104px 0}
+.bloc-brume{background:var(--brume)}
+.tete{max-width:46em;margin-bottom:52px}
+h2{font-size:clamp(30px,3.4vw,42px);line-height:1.1;letter-spacing:-.018em;font-weight:600;margin:0 0 16px}
+.tete p{font-size:18.5px;color:var(--ardoise);margin:0}
+h3{font-size:20px;line-height:1.3;font-weight:600;margin:0 0 8px;letter-spacing:-.005em}
+
+/* Avant / avec Nhill */
+.moments{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.moment{background:var(--blanc);border:1px solid var(--ligne);border-radius:var(--r);overflow:hidden}
+.moment .avant{padding:22px 26px 20px;font-size:16.5px;color:var(--ardoise);border-bottom:1px dashed var(--ligne)}
+.moment .avec{padding:20px 26px 24px;font-size:16.5px}
+.moment .lbl{display:block;font:12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;margin-bottom:9px}
+.moment .avant .lbl{color:#8a94a1}
+.moment .avec .lbl{color:var(--vert)}
+
+/* Applications */
+.app{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center;margin-bottom:96px}
+.app:last-child{margin-bottom:0}
+.app.inverse{grid-template-columns:1.1fr .9fr}
+.app.inverse .texte{order:2}
+.app .nom{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.app .nom img{width:40px;height:40px}
+.app .nom span{font:12.5px/1.3 var(--mono);color:var(--ardoise)}
+.app p.chapo{font-size:18px;color:var(--ardoise);margin:0 0 22px}
+.liste{list-style:none;margin:0;padding:0}
+.liste li{position:relative;padding:9px 0 9px 26px;border-top:1px solid var(--ligne);font-size:16px}
+.liste li:last-child{border-bottom:1px solid var(--ligne)}
+.liste li::before{content:"";position:absolute;left:2px;top:19px;width:12px;height:2px;background:var(--nuit)}
+.ecran{border-radius:12px;overflow:hidden;border:1px solid var(--ligne);box-shadow:0 1px 2px rgba(20,24,31,.06),0 24px 48px -18px rgba(23,63,95,.28);background:var(--blanc)}
+.ecran-duo{position:relative;padding-bottom:40px}
+.ecran-duo .tel{position:absolute;right:-14px;bottom:0;width:27%;border-radius:22px;border:6px solid var(--encre);overflow:hidden;box-shadow:0 20px 40px -12px rgba(15,42,64,.45);background:var(--encre)}
+.ecran-duo .tel img{border-radius:15px}
+figcaption{font:12.5px/1.5 var(--mono);color:var(--ardoise);margin-top:12px}
+
+/* Galerie */
+.onglets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px;border-bottom:1px solid var(--ligne)}
+.onglets button{font:500 15px/1 var(--sans);color:var(--ardoise);background:none;border:0;border-bottom:2px solid transparent;padding:14px 14px 13px;cursor:pointer;margin-bottom:-1px}
+.onglets button[aria-selected="true"]{color:var(--encre);border-bottom-color:var(--nuit)}
+.galerie figure{margin:0}
+.galerie [hidden]{display:none}
+
+/* Fonctions */
+.fonctions{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--ligne);border-left:1px solid var(--ligne)}
+.fonction{padding:28px 28px 30px;border-right:1px solid var(--ligne);border-bottom:1px solid var(--ligne);background:var(--blanc)}
+.fonction p{margin:0;color:var(--ardoise);font-size:16px}
+.fonction .ico{width:36px;height:36px;border-radius:8px;background:var(--brume);display:grid;place-items:center;margin-bottom:16px;color:var(--nuit)}
+.fonction .ico svg{width:20px;height:20px}
+
+/* Facture normalisée */
+.norme{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.champs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:26px 0}
+.champ{border:1px solid var(--ligne);border-radius:8px;padding:14px 16px;background:var(--blanc)}
+.champ b{display:block;font-weight:600;font-size:15.5px}
+.champ span{font-size:14.5px;color:var(--ardoise)}
+.avertissement{border-left:3px solid var(--nuit);padding:4px 0 4px 18px;color:var(--ardoise);font-size:15.5px;margin:0}
+
+/* Essai */
+.etapes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;counter-reset:e}
+.etapes li{counter-increment:e;border-top:2px solid var(--nuit);padding-top:18px}
+.etapes li::before{content:counter(e);display:block;font:13px/1 var(--mono);color:var(--nuit);margin-bottom:12px}
+.etapes p{margin:0;color:var(--ardoise);font-size:15.5px}
+.inclus{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 40px;margin-top:56px;padding-top:40px;border-top:1px solid var(--ligne)}
+.inclus div{font-size:16px;color:var(--ardoise)}
+.inclus b{display:block;color:var(--encre);font-weight:600;margin-bottom:2px}
+
+/* FAQ */
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--ligne)}
+.faq details:first-of-type{border-top:1px solid var(--ligne)}
+.faq summary{cursor:pointer;list-style:none;padding:22px 40px 22px 0;font-weight:600;font-size:18px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:6px;top:30px;width:11px;height:11px;border-right:2px solid var(--nuit);border-bottom:2px solid var(--nuit);transform:rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(-135deg);top:34px}
+.faq details p{margin:0 0 22px;color:var(--ardoise);max-width:44em}
+
+/* Appel final */
+.final{background:var(--nuit);color:var(--blanc);padding:96px 0}
+.final .wrap{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:end}
+.final h2{color:var(--blanc)}
+.final p{color:#C7D6E2;font-size:18.5px;margin:0}
+.final .actions{justify-content:flex-end;margin:0}
+.final .btn-plein{background:var(--blanc);color:var(--nuit);border-color:var(--blanc)}
+.final .btn-plein:hover{background:#E3ECF2}
+.final .btn-ligne{color:var(--blanc);border-color:#5F84A3}
+.final .btn-ligne:hover{background:var(--nuit-2)}
+.final .mail{margin-top:18px;font:14px/1.5 var(--mono);color:#C7D6E2;text-align:right}
+.final .mail a{color:var(--blanc)}
+
+footer{background:var(--nuit-2);color:#A9BDCD;font-size:14px;padding:44px 0 52px}
+footer .wrap{display:grid;grid-template-columns:auto 1fr;gap:20px 56px}
+footer img{height:30px;width:auto}
+footer p{margin:0 0 8px;max-width:62em}
+footer a{color:#DCE7F0}
+
+/* Apparitions au défilement */
+@media (prefers-reduced-motion:no-preference){
+  .js .apparait{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .js .apparait.vu{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Adaptation */
+@media (max-width:1020px){
+  .hero .wrap,.app,.app.inverse,.norme,.final .wrap{grid-template-columns:1fr}
+  .app.inverse .texte{order:0}
+  .caisse{min-height:0;padding-bottom:44px;border-radius:18px;margin-bottom:56px}
+  .plateformes{margin-bottom:40px}
+  .fonctions{grid-template-columns:repeat(2,1fr)}
+  .etapes{grid-template-columns:repeat(2,1fr);row-gap:30px}
+  .final .actions,.final .mail{justify-content:flex-start;text-align:left}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .top nav{display:none}
+  .top .logo{margin-right:auto}
+  .wrap{padding:0 20px}
+  .hero{padding-top:44px}
+  .bloc{padding:72px 0}
+  .moments,.fonctions,.champs,.inclus{grid-template-columns:1fr}
+  .etapes{grid-template-columns:1fr}
+  .caisse{padding:22px 16px 36px}
+  .ecran-duo .tel{width:34%;right:-6px}
+  footer .wrap{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top" id="haut">
+  <div class="wrap">
+    <a class="logo" href="#haut" aria-label="Nhill, retour en haut de la page"><img src="assets/img/nhill-logo.svg" alt="Nhill" width="70" height="34"></a>
+    <nav aria-label="Sections de la page">
+      <a href="#applications">Applications</a>
+      <a href="#fonctions">Fonctions</a>
+      <a href="#facture-normalisee">Facture normalisée</a>
+      <a href="#essai">Essai gratuit</a>
+      <a href="#questions">Questions</a>
+    </nav>
+    <a class="btn btn-plein btn-sm" href="mailto:info@nhill.online?subject=Demande%20de%20d%C3%A9monstration%20Nhill">Demander une démonstration</a>
+  </div>
+</header>
+
+<main id="contenu">
+
+<section class="hero" aria-labelledby="titre">
+  <div class="wrap">
+    <div>
+      <p class="sur">Gestion commerciale et caisse · Kinshasa</p>
+      <h1 id="titre">Vos ventes, votre stock et votre caisse, <span class="ligne2">au clair.</span></h1>
+      <p class="intro">Nhill est le logiciel de gestion et de caisse des indépendants, des commerces et des PME. Devis, factures, stock, caisse et paiements partagent les mêmes données : chaque vente porte le nom de la personne qui l'encaisse, le stock se met à jour tout seul, et vous voyez où en est votre argent, où que vous soyez.</p>
+      <div class="actions">
+        <a class="btn btn-plein" href="mailto:info@nhill.online?subject=Demande%20de%20d%C3%A9monstration%20Nhill">Demander une démonstration</a>
+        <a class="btn btn-ligne" href="#essai">Voir l'essai gratuit</a>
+      </div>
+      <p class="precis"><strong>Démonstration de 45 minutes</strong> sur vos propres produits, en visioconférence. <strong>Essai accompagné de 30 jours</strong>, gratuit : installation et formation comprises.</p>
+      <ul class="plateformes" aria-label="Appareils pris en charge">
+        <li>Windows 10 et 11</li>
+        <li>Linux</li>
+        <li>Android 7 et plus</li>
+        <li>Français et anglais</li>
+        <li>36 devises</li>
+      </ul>
+    </div>
+
+    <div class="caisse" aria-label="Exemple de ticket de caisse émis par Nhill POS">
+      <div class="bouche" aria-hidden="true"></div>
+      <div class="ticket">
+        <div class="t-c t-b">EXEMPLE — Quincaillerie Démo</div>
+        <div class="t-c">Avenue du Commerce 12, Gombe<br>Kinshasa</div>
+        <hr class="t-sep">
+        <div class="t-l"><span class="t-b">TICKET DE CAISSE</span><span>TK-2026-000001</span></div>
+        <div class="t-l"><span>Date d'émission</span><span>10/12/2026 14:28</span></div>
+        <div class="t-l"><span>Caisse</span><span>C1 · Session 1</span></div>
+        <div class="t-l"><span>Opérateur</span><span>Propriétaire Test</span></div>
+        <hr class="t-sep">
+        <div>Produit CIM-50</div>
+        <div class="t-l"><span>&nbsp;1 u. × 18 500,00 · B · 16 %</span><span>18 500,00</span></div>
+        <hr class="t-sep">
+        <div class="t-l"><span>Total HT</span><span>18 500,00</span></div>
+        <div class="t-l"><span>Groupe B — 16 %</span><span>2 960,00</span></div>
+        <div class="t-l t-tot"><span>Total TTC</span><span>21 460,00 CDF</span></div>
+        <div class="t-l"><span>Espèces</span><span>21 460,00</span></div>
+        <div class="t-l"><span>Monnaie rendue</span><span>3 540,00</span></div>
+        <div class="t-dgi">
+          <div class="titre">Éléments de sécurité DGI</div>
+          <div class="corps">
+            <div>Code DEF/DGI :<br>EXEM-PLEX-XXXX-XXXX<br>NID : EXEMPLE-NID-1<br>Compteurs : 1/1 FV<br>ISF : EXEMPLE-ISF</div>
+            <img src="assets/img/qr-exemple.svg" alt="Code QR d'exemple, non fiscal" width="64" height="64">
+          </div>
+        </div>
+        <div class="t-note">Arrêté à la somme de : vingt et un mille quatre cent soixante francs congolais</div>
+        <div class="t-c" style="margin-top:8px">Merci de votre visite.</div>
+      </div>
+      <p class="etiquette-exemple">Ticket 58 mm reproduit d'un exemple généré par Nhill 3.1.0. Les éléments DGI sont fictifs.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bloc bloc-brume" aria-labelledby="t-moments">
+  <div class="wrap">
+    <div class="tete apparait">
+      <h2 id="t-moments">Ce que Nhill change dans votre journée</h2>
+      <p>Quatre moments que connaissent toutes les petites entreprises, et ce qui se passe avec Nhill.</p>
+    </div>
+    <div class="moments">
+      <article class="moment apparait">
+        <p class="avant"><span class="lbl">Sans Nhill</span>Le soir, le cahier de caisse ne tombe pas juste, et personne ne sait d'où vient la différence.</p>
+        <p class="avec"><span class="lbl">Avec Nhill</span>Chaque vente porte le nom du caissier. À la clôture, Nhill calcule les espèces attendues et enregistre l'écart : vous savez quelle session, quel jour, quelle personne.</p>
+      </article>
+      <article class="moment apparait">
+        <p class="avant"><span class="lbl">Sans Nhill</span>La rupture de stock se découvre devant le client.</p>
+        <p class="avec"><span class="lbl">Avec Nhill</span>Le stock bouge avec chaque vente et chaque achat reçu. Une alerte signale les produits qui passent sous leur seuil, dépôt par dépôt.</p>
+      </article>
+      <article class="moment apparait">
+        <p class="avant"><span class="lbl">Sans Nhill</span>Les crédits clients se suivent de mémoire ou dans un carnet.</p>
+        <p class="avec"><span class="lbl">Avec Nhill</span>Chaque facture garde son solde. Vous voyez ce que chaque client vous doit, dans la devise de sa facture, et les paiements partiels se rattachent à la bonne facture.</p>
+      </article>
+      <article class="moment apparait">
+        <p class="avant"><span class="lbl">Sans Nhill</span>Impossible de s'absenter sans perdre le fil du magasin.</p>
+        <p class="avec"><span class="lbl">Avec Nhill</span>Vous suivez tout à distance : tableau de bord, ventes par employé et journal d'activité, depuis votre ordinateur ou votre téléphone Android.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="bloc" id="applications" aria-labelledby="t-apps">
+  <div class="wrap">
+    <div class="tete apparait">
+      <h2 id="t-apps">Deux applications, un seul compte</h2>
+      <p>La caisse au comptoir, la gestion au bureau ou en déplacement. Les deux partagent les mêmes produits, les mêmes clients, le même stock et les mêmes modèles de documents.</p>
+    </div>
+
+    <div class="app apparait">
+      <div class="texte">
+        <div class="nom"><img src="assets/img/nhill-icon-business.svg" alt="" width="40" height="40"><div><h3 style="margin:0">Nhill Business</h3><span>Windows · Linux · Android</span></div></div>
+        <p class="chapo">Pour gérer : au bureau, au dépôt ou en déplacement.</p>
+        <ul class="liste">
+          <li>Devis, commandes, factures et avoirs en PDF, à votre nom</li>
+          <li>Clients, fournisseurs et ce que chacun vous doit</li>
+          <li>Stock par dépôt, achats, dépenses avec justificatifs</li>
+          <li>Rapports en PDF et CSV, journal d'activité non modifiable</li>
+          <li>Équipe, rôles et accès, établissement par établissement</li>
+        </ul>
+      </div>
+      <figure class="ecran-duo">
+        <div class="ecran"><img src="assets/img/business-tableau-de-bord.webp" alt="Tableau de bord de Nhill Business : chiffre d'affaires, factures impayées, dépenses, alertes de stock et ventes récentes" width="1280" height="707" loading="lazy"></div>
+        <div class="tel"><img src="assets/img/telephone-tableau-de-bord.webp" alt="Le même tableau de bord au format téléphone" width="390" height="844" loading="lazy"></div>
+        <figcaption>Captures réelles de Nhill Business 3.1.0, données de démonstration.</figcaption>
+      </figure>
+    </div>
+
+    <div class="app inverse apparait">
+      <div class="texte">
+        <div class="nom"><img src="assets/img/nhill-icon-pos.svg" alt="" width="40" height="40"><div><h3 style="margin:0">Nhill POS</h3><span>Windows 10 et 11 · Linux</span></div></div>
+        <p class="chapo">Pour vendre vite, au comptoir.</p>
+        <ul class="liste">
+          <li>Vente au toucher ou au lecteur de codes-barres, monnaie à rendre calculée</li>
+          <li>Plusieurs moyens sur une vente : espèces, carte, Mobile Money, virement, chèque</li>
+          <li>Ticket 58 ou 80 mm, ou facture A4 au nom du client</li>
+          <li>Remises au-delà du plafond, retours et annulations validés par un responsable</li>
+          <li>Clôture à l'aveugle : Nhill calcule l'écart et le garde dans le rapport Z</li>
+        </ul>
+      </div>
+      <figure>
+        <div class="ecran"><img src="assets/img/pos-panier.webp" alt="Écran de vente de Nhill POS : produits à gauche, ticket en cours et total à droite" width="1280" height="707" loading="lazy"></div>
+        <figcaption>Capture réelle de Nhill POS 3.1.0, données de démonstration.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="bloc bloc-brume" aria-labelledby="t-ecrans">
+  <div class="wrap">
+    <div class="tete apparait">
+      <h2 id="t-ecrans">Regardez l'application telle qu'elle est</h2>
+      <p>Pas de maquette : ces écrans viennent de l'application, avec un établissement de démonstration.</p>
+    </div>
+    <div class="galerie apparait">
+      <div class="onglets" role="tablist" aria-label="Écrans de Nhill">
+        <button role="tab" id="o2" aria-controls="p2" aria-selected="true">Stock</button>
+        <button role="tab" id="o3" aria-controls="p3" aria-selected="false" tabindex="-1">Rapports</button>
+        <button role="tab" id="o4" aria-controls="p4" aria-selected="false" tabindex="-1">Journal d'activité</button>
+        <button role="tab" id="o5" aria-controls="p5" aria-selected="false" tabindex="-1">Monnaie à rendre</button>
+        <button role="tab" id="o6" aria-controls="p6" aria-selected="false" tabindex="-1">Session de caisse</button>
+      </div>
+      <figure role="tabpanel" id="p2" aria-labelledby="o2"><div class="ecran"><img src="assets/img/business-stock.webp" alt="Les niveaux de stock par produit et par dépôt" width="1280" height="707" loading="lazy"></div></figure>
+      <figure role="tabpanel" id="p3" aria-labelledby="o3" hidden><div class="ecran"><img src="assets/img/business-rapports.webp" alt="Le journal des ventes, exportable en PDF et en CSV" width="1280" height="707" loading="lazy"></div></figure>
+      <figure role="tabpanel" id="p4" aria-labelledby="o4" hidden><div class="ecran"><img src="assets/img/business-journal.webp" alt="Le journal d'activité : qui a fait quoi, et quand" width="1280" height="707" loading="lazy"></div></figure>
+      <figure role="tabpanel" id="p5" aria-labelledby="o5" hidden><div class="ecran"><img src="assets/img/pos-rendu-monnaie.webp" alt="Vente enregistrée dans Nhill POS avec la monnaie à rendre" width="1280" height="707" loading="lazy"></div></figure>
+      <figure role="tabpanel" id="p6" aria-labelledby="o6" hidden><div class="ecran"><img src="assets/img/pos-session.webp" alt="Le suivi d'une session de caisse : ventes, espèces attendues, tickets" width="1280" height="707" loading="lazy"></div></figure>
+    </div>
+  </div>
+</section>
+
+<section class="bloc" id="fonctions" aria-labelledby="t-fonctions">
+  <div class="wrap">
+    <div class="tete apparait">
+      <h2 id="t-fonctions">Tout ce qu'il faut pour vendre, suivre et décider</h2>
+      <p>Ventes, caisse, stock, achats, dépenses et paiements sont reliés dès le premier jour.</p>
+    </div>
+    <div class="fonctions apparait">
+      <div class="fonction"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4"/></svg></div><h3>La caisse</h3><p>Ouverture avec fond de caisse, entrées et sorties d'espèces motivées, lecture X, clôture avec écart.</p></div>
+      <div class="fonction"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg></div><h3>Factures et crédits</h3><p>Numérotation par le serveur, sans trou ni doublon. Un devis devient facture en un clic ; un avoir remet en stock.</p></div>
+      <div class="fonction"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div><h3>Stock et achats</h3><p>Stock par dépôt, transferts, mouvements tracés avec motif. La réception d'un achat met le stock à jour.</p></div>
+      <div class="fonction"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Rapports et données</h3><p>Ventes, marges estimées, créances, dépenses par catégorie. Export PDF et CSV, et export complet de vos données.</p></div>
+      <div class="fonction"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M16 14.2c3 .1 5 2.4 5 5.8"/></svg></div><h3>Équipe et contrôles</h3><p>Un accès par personne, des rôles par employé, et un journal d'activité que personne ne peut modifier.</p></div>
+      <div class="fonction"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg></div><h3>Devises et langues</h3><p>36 devises avec le taux du jour enregistré, CDF et USD côte à côte. Interface et documents en français et en anglais.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloc bloc-brume" id="facture-normalisee" aria-labelledby="t-norme">
+  <div class="wrap norme">
+    <div class="apparait">
+      <p class="sur">Nouveau dans la version 3.1.0</p>
+      <h2 id="t-norme">Des documents qui reprennent la forme de la facture normalisée</h2>
+      <p style="font-size:18.5px;color:var(--ardoise);margin:0">Factures, avoirs, tickets et devis émis par Nhill Business et Nhill POS sont mis en page selon la forme de la facture normalisée de la RDC.</p>
+      <div class="champs">
+        <div class="champ"><b>Groupe de taxation</b><span>Sur chaque ligne et dans les totaux : B = TVA 16 %, A = exonéré.</span></div>
+        <div class="champ"><b>Heure et opérateur</b><span>Sur tout document émis, à côté de la date.</span></div>
+        <div class="champ"><b>Total en toutes lettres</b><span>« Arrêté à la somme de … », en CDF, USD ou EUR.</span></div>
+        <div class="champ"><b>Éléments de sécurité</b><span>Code DEF/DGI, NID, compteurs, date du DEF, ISF et code QR.</span></div>
+      </div>
+      <p class="avertissement">Les éléments de sécurité se recopient depuis votre dispositif électronique fiscal (DEF). Nhill ne se connecte pas à la DGI et n'est pas un logiciel de facturation homologué : sans ces éléments, le document reste un document de gestion, et il le dit.</p>
+    </div>
+    <figure class="apparait" style="margin:0">
+      <div class="ecran"><img src="assets/img/business-facture.webp" alt="Une facture dans Nhill Business, avec le bouton Éléments de sécurité DGI" width="1280" height="707" loading="lazy"></div>
+      <figcaption>Dans Nhill Business, le bouton « Éléments de sécurité DGI » sert à saisir les éléments du DEF sur la facture.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="bloc" id="essai" aria-labelledby="t-essai">
+  <div class="wrap">
+    <div class="tete apparait">
+      <h2 id="t-essai">Un essai de 30 jours, accompagné et gratuit</h2>
+      <p>Nous installons Nhill avec vous, à distance ou sur place à Kinshasa, importons vos produits, formons votre équipe et faisons le point chaque semaine. Aucun moyen de paiement ne vous est demandé.</p>
+    </div>
+    <ol class="etapes apparait">
+      <li><h3>Votre demande</h3><p>Un e-mail suffit ; nous vous recontactons pour un premier échange.</p></li>
+      <li><h3>La démonstration</h3><p>Sur vos produits, puis un accord d'essai simple : durée, confidentialité, données.</p></li>
+      <li><h3>La mise en route</h3><p>Installation, import du catalogue, formation : comptez une demi-journée.</p></li>
+      <li><h3>30 jours d'utilisation</h3><p>Un point par semaine et une assistance aux heures de travail.</p></li>
+      <li><h3>Le bilan</h3><p>Ce qui a marché, ce qui manque, et une proposition écrite si vous continuez.</p></li>
+    </ol>
+    <div class="inclus apparait">
+      <div><b>Abonnement par établissement</b>Utilisateurs, caisses et dépôts inclus selon la formule, sans licence par employé.</div>
+      <div><b>Vos données restent à vous</b>Export complet à la fin de l'essai, que vous continuiez ou non.</div>
+      <div><b>Places limitées</b>Nous accompagnons un petit nombre d'entreprises à la fois.</div>
+    </div>
+  </div>
+</section>
+
+<section class="bloc bloc-brume" id="questions" aria-labelledby="t-faq">
+  <div class="wrap">
+    <div class="tete apparait"><h2 id="t-faq">Questions fréquentes</h2></div>
+    <div class="faq apparait">
+      <details><summary>Combien coûte Nhill ?</summary><p>Nhill s'utilise par abonnement, par établissement : vos utilisateurs, vos caisses et vos dépôts sont inclus selon la formule choisie. Vous commencez par l'essai accompagné de 30 jours, gratuit et sans engagement, puis vous recevez une proposition écrite dans la devise convenue.</p></details>
+      <details><summary>Quel matériel faut-il ?</summary><p>Un ordinateur Windows 10 ou 11 (64 bits) ou Linux pour Nhill Business et Nhill POS ; Nhill Business fonctionne aussi sur téléphone et tablette Android 7 ou plus récent. Pour la caisse : une imprimante de tickets ou une imprimante classique et, si vous le souhaitez, un lecteur de codes-barres USB.</p></details>
+      <details><summary>Faut-il une connexion internet ?</summary><p>Oui. Chaque vente est enregistrée en temps réel sur un serveur sécurisé, et une connexion mobile suffit. Si le réseau coupe pendant une vente, vous la validez de nouveau : elle n'est jamais comptée deux fois.</p></details>
+      <details><summary>Les paiements Mobile Money sont-ils pris en charge ?</summary><p>Oui. Chaque paiement Mobile Money s'enregistre avec son montant et sa référence, à côté des espèces, de la carte, du virement et du chèque, et le rapport de clôture présente vos encaissements moyen par moyen.</p></details>
+      <details><summary>Nhill remplace-t-il mon dispositif fiscal ?</summary><p>Non. Nhill est un logiciel de gestion commerciale. Il reprend la forme de la facture normalisée et garde les éléments de sécurité de votre DEF, mais il n'est pas agréé ni homologué par la DGI et ne normalise aucun document lui-même.</p></details>
+      <details><summary>Qui voit mes données ?</summary><p>Vous et les personnes que vous invitez. L'équipe Nhill ne lit pas vos factures, vos clients ni vos produits ; elle voit des chiffres globaux d'utilisation.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final" aria-labelledby="t-final">
+  <div class="wrap">
+    <div>
+      <h2 id="t-final">Voyons Nhill sur vos produits</h2>
+      <p>45 minutes en visioconférence, avec votre catalogue. Vous décidez ensuite si l'essai de 30 jours vous intéresse.</p>
+    </div>
+    <div>
+      <div class="actions">
+        <a class="btn btn-plein" href="mailto:info@nhill.online?subject=Demande%20de%20d%C3%A9monstration%20Nhill">Demander une démonstration</a>
+        <a class="btn btn-ligne" href="mailto:info@nhill.online?subject=Demande%20d%27essai%20gratuit%20Nhill">Demander l'essai gratuit</a>
+      </div>
+      <p class="mail">ou écrivez à <a href="mailto:info@nhill.online">info@nhill.online</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/img/nhill-logo-reverse.svg" alt="Nhill" width="62" height="30">
+    <div>
+      <p>Nhill Solution · Kinshasa, République démocratique du Congo · Contact : <a href="mailto:info@nhill.online">info@nhill.online</a> · Assistance : <a href="mailto:support@nhill.online">support@nhill.online</a></p>
+      <p>Nhill est un logiciel de gestion commerciale. Il n'est pas un dispositif de facturation agréé ou normalisé par une administration fiscale, notamment par la Direction générale des impôts de la RDC.</p>
+      <p>Les captures d'écran montrent l'application réelle avec des données de démonstration. Polices IBM Plex sous licence SIL Open Font License 1.1.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var top=document.querySelector('.top');
+  function s(){top.classList.toggle('scrolled',window.scrollY>8)}
+  window.addEventListener('scroll',s,{passive:true});s();
+
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.apparait').forEach(function(el){io.observe(el)});
+  }else{document.querySelectorAll('.apparait').forEach(function(el){el.classList.add('vu')})}
+
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function choisir(t,focus){
+    tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});
+    if(focus)t.focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){choisir(t)});
+    t.addEventListener('keydown',function(e){
+      var n=null;
+      if(e.key==='ArrowRight')n=tabs[(i+1)%tabs.length];
+      if(e.key==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];
+      if(e.key==='Home')n=tabs[0];
+      if(e.key==='End')n=tabs[tabs.length-1];
+      if(n){e.preventDefault();choisir(n,true)}
+    });
+  });
+})();
+</script>
+</body>
+</html>
