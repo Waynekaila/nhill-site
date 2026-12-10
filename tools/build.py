@@ -44,6 +44,9 @@ T = {
         "lang_label": "English", "lang_short": "EN", "lang_aria": "Read this page in English",
         "f_produit": "Produit", "f_entreprise": "Nhill Solution", "f_legal": "Informations",
         "f_place": "Kinshasa, République démocratique du Congo",
+        "reed": "Nhill, un projet de REED",
+        "reed_sub": "structure d'innovation et de développement technologique",
+        "reed_note": "Nhill est un projet de REED, structure d'innovation et de développement technologique. Ni REED ni Nhill Solution ne sont encore immatriculées.",
         "f_note": "Nhill est un logiciel de gestion commerciale. Il n'est pas un dispositif de facturation agréé ou normalisé par une administration fiscale, notamment par la Direction générale des impôts de la RDC.",
         "f_shots": "Les captures d'écran montrent l'application réelle (version 3.1.0) avec des données de démonstration.",
         "final_title": "Voyons Nhill sur vos produits",
@@ -60,6 +63,9 @@ T = {
         "lang_label": "Français", "lang_short": "FR", "lang_aria": "Lire cette page en français",
         "f_produit": "Product", "f_entreprise": "Nhill Solution", "f_legal": "Information",
         "f_place": "Kinshasa, Democratic Republic of the Congo",
+        "reed": "Nhill, a REED project",
+        "reed_sub": "innovation and technology development structure",
+        "reed_note": "Nhill is a project of REED, an innovation and technology development structure. Neither REED nor Nhill Solution is registered yet.",
         "f_note": "Nhill is business management software. It is not an invoicing device approved or standardised by a tax administration, in particular by the General Tax Directorate of the DRC.",
         "f_shots": "Screenshots show the real application (version 3.1.0) with demo data, French interface.",
         "final_title": "See Nhill with your own products",
@@ -150,12 +156,13 @@ def page(lang, key, title, description, body, final=True):
 <footer>
   <div class="wrap">
     <div class="colonnes">
-      <div><img src="{pre}assets/img/nhill-logo-reverse.svg" alt="Nhill" width="62" height="30"><p>{t["f_place"]}</p></div>
+      <div><img src="{pre}assets/img/nhill-logo-reverse.svg" alt="Nhill" width="62" height="30"><p>{t["f_place"]}</p><p class="reed"><img src="{pre}assets/img/reed-mark-blanc.svg" alt="" width="17" height="28"><span><b>{t["reed"]}</b><br>{t["reed_sub"]}</span></p></div>
       <div><h3>{t["f_produit"]}</h3><ul>{foot_prod}</ul></div>
       <div><h3>{t["nav"]["contact"]}</h3><ul><li><a href="mailto:{MAIL}">{MAIL}</a></li><li><a href="mailto:{SUPPORT}">{SUPPORT}</a></li><li><a href="{link("contact")}">{t["nav"]["contact"]}</a></li></ul></div>
       <div><h3>{t["f_legal"]}</h3><ul>{foot_legal}</ul></div>
     </div>
     <div class="bas">
+      <p>{t["reed_note"]}</p>
       <p>{t["f_note"]}</p>
       <p>{t["f_shots"]}</p>
     </div>
@@ -844,6 +851,10 @@ def legal(lang, key):
     fr = lang == "fr"; L = FILES[lang]
     if key == "mentions":
         s = prose_from(lang, "mentions-legales.html" if fr else "legal-notice.html")
+        if fr:
+            s = must(s, '<tr><th scope="row">Nom commercial</th><td>Nhill Solution</td></tr>', '<tr><th scope="row">Nom commercial</th><td>Nhill Solution</td></tr>\n        <tr><th scope="row">Structure porteuse</th><td>REED, structure d’innovation et de développement technologique, dont Nhill est un projet (non immatriculée à ce jour)</td></tr>')
+        else:
+            s = must(s, '<tr><th scope="row">Trade name</th><td>Nhill Solution</td></tr>', '<tr><th scope="row">Trade name</th><td>Nhill Solution</td></tr>\n        <tr><th scope="row">Parent structure</th><td>REED, innovation and technology development structure, of which Nhill is a project (not registered to date)</td></tr>')
         if fr:
             s = must(s, '<tr><th scope="row">Service Nhill (serveur et base de données)</th>',
                      f'<tr><th scope="row">Ce site</th><td>{GH_FR}</td></tr>\n<tr><th scope="row">Service Nhill (serveur et base de données)</th>')

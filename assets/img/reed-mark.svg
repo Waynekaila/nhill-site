@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 124 200" width="124" height="200" role="img" aria-label="REED">
+<defs><mask id="m"><rect x="-10" y="-10" width="124" height="200" fill="#fff"/>
+<path d="M37 186 Q37 128 46 96 Q54 70 60 40" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round"/>
+<ellipse cx="61" cy="30" rx="6" ry="16" fill="#000" transform="rotate(8 61 30)"/>
+<path d="M50 84 Q30 64 14 66 Q26 80 48 92 Z" fill="#000"/>
+<path d="M56 66 Q80 52 92 58 Q78 70 56 74 Z" fill="#000"/></mask></defs>
+<path mask="url(#m)" d="M0 180 L0 0 L56 0 Q100 0 100 50 Q100 86 70 96 L104 180 L64 180 L36 104 L36 180 Z" fill="#22392F"/>
+</svg>

@@ -263,6 +263,9 @@ footer ul{list-style:none;margin:0;padding:0}
 footer li{margin-bottom:8px}
 footer a{color:#DCE7F0;text-decoration:none}
 footer a:hover{text-decoration:underline}
+footer .reed{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:13.5px;line-height:1.45}
+footer .reed img{height:28px;width:auto;margin:2px 0 0}
+footer .reed b{color:#DCE7F0;font-weight:600}
 footer .bas{border-top:1px solid #23415C;padding-top:24px}
 footer .bas p{margin:0 0 6px;max-width:70em}
 
