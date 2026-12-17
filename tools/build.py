@@ -286,7 +286,7 @@ def plan_cards(lang):
             <li><span>{"Caisses Nhill POS" if fr else "Nhill POS tills"}</span><b>{lim(p["registers"])}</b></li>
             <li><span>{"Dépôts" if fr else "Warehouses"}</span><b>{lim(p["warehouses"])}</b></li>
           </ul>'''
-        badge = f'<span class="badge">{"Pour une boutique" if fr else "For a shop"}</span>' if p.get("featured") else ""
+        badge = f'<span class="badge">{"Pour les commerces avec vendeurs" if fr else "For businesses with sellers"}</span>' if p.get("featured") else ""
         out.append(f'''<article class="formule{" repere" if p.get("featured") else ""}">
           {badge}
           <div class="nb">{nb}</div>
@@ -373,12 +373,12 @@ def accueil(lang):
     <div>
       <p class="sur">{"Gestion commerciale et caisse · Kinshasa" if fr else "Business management and till · Kinshasa"}</p>
       <h1 id="titre">{"Vos ventes, votre stock et votre caisse, <span class=\"accent\">au clair.</span>" if fr else "Your sales, your stock and your till, <span class=\"accent\">crystal clear.</span>"}</h1>
-      <p class="chapo">{"Nhill est le logiciel de gestion et de caisse des indépendants, des commerces et des PME. Devis, factures, stock, caisse et paiements partagent les mêmes données : chaque vente porte le nom de la personne qui l'encaisse, le stock se met à jour tout seul, et vous voyez où en est votre argent, où que vous soyez." if fr else "Nhill is the management and till software for freelancers, shops and SMEs. Quotes, invoices, stock, till and payments share the same data: every sale carries the name of the person who rang it up, stock updates itself, and you see where your money stands, wherever you are."}</p>
+      <p class="chapo">{"Nhill est le logiciel de gestion et de caisse des commerces qui tournent sans leur propriétaire au comptoir : dépôts, pharmacies, quincailleries, boutiques à plusieurs points de vente et PME. Chaque soir, sur votre téléphone, vous voyez ce que chaque caisse et chaque dépôt ont vendu, encaissé et gardé en stock, et qui a encaissé quoi." if fr else "Nhill is the management and till software for businesses that run without their owner at the counter: depots, pharmacies, hardware stores, shops with several outlets and SMEs. Every evening, on your phone, you see what each till and each depot sold, collected and kept in stock, and who rang up what."}</p>
       <div class="actions">
         <a class="btn btn-plein" href="{mailto(t["demo_subject"])}">{t["demo"]}</a>
         <a class="btn btn-ligne" href="{L["tarifs"]}">{"Voir les tarifs" if fr else "See pricing"}</a>
       </div>
-      <p class="precis">{"<strong>Démonstration de 45 minutes</strong> sur vos propres produits, en visioconférence. <strong>Essai accompagné de 30 jours</strong>, gratuit : installation et formation comprises." if fr else "<strong>45-minute demo</strong> on your own products, by video call. <strong>30-day assisted trial</strong>, free: installation and training included."}</p>
+      <p class="precis">{"<strong>Démonstration de 45 minutes</strong> sur vos propres produits. <strong>Essai « Caisse au clair » de 30 jours</strong>, gratuit : nous saisissons votre stock, formons vos vendeurs et vous remettons un bilan écrit des écarts de caisse et de stock." if fr else "<strong>45-minute demo</strong> on your own products. <strong>\u201cClear till\u201d 30-day trial</strong>, free: we enter your stock, train your sellers and hand you a written report of cash and stock gaps."}</p>
       <ul class="plateformes" aria-label="{"Appareils et langues" if fr else "Devices and languages"}">
         <li>Windows 10 {"et" if fr else "and"} 11</li><li>Linux</li><li>Android 7 {"et plus" if fr else "and later"}</li><li>{"Français et anglais" if fr else "English and French"}</li><li>36 {"devises" if fr else "currencies"}</li>
       </ul>
@@ -437,7 +437,7 @@ def accueil(lang):
   <div class="wrap">
     <div class="tete apparait">
       <h2 id="t-formules">{"Une formule selon la taille de votre équipe" if fr else "A plan for the size of your team"}</h2>
-      <p>{"Un abonnement par établissement, sans licence à payer pour chaque employé. Chaque formule commence par 30 jours d'essai gratuit." if fr else "One subscription per business, with no licence to pay for each employee. Every plan starts with a free 30-day trial."}</p>
+      <p>{"Un abonnement par établissement, sans licence à payer pour chaque employé. Chaque formule commence par 30 jours d'essai gratuit, et votre premier mois payé vous est remboursé si votre caisse et votre stock ne sont pas plus clairs, jusqu'à 25 $." if fr else "One subscription per business, with no licence to pay for each employee. Every plan starts with a free 30-day trial, and your first paid month is refunded if your till and stock are not clearer, up to $25."}</p>
     </div>
     <div class="fonctions quatre apparait">{teaser}</div>
     <p class="apparait" style="margin:28px 0 0"><a href="{L["tarifs"]}">{"Comparer les formules et les fonctions" if fr else "Compare plans and features"}</a></p>
@@ -575,7 +575,7 @@ def fonctions(lang):
       <p class="sur">{"Appareils" if fr else "Devices"}</p>
       <h2 id="t-app">{"Sur vos ordinateurs et vos téléphones" if fr else "On your computers and phones"}</h2>
       <ul class="liste" style="margin-top:22px">
-        {"".join(f"<li>{x}</li>" for x in (["Nhill Business : Windows 10 et 11 (64 bits), Linux (Debian 13, Ubuntu 24.04), téléphones et tablettes Android 7 ou plus récent.", "Nhill POS : Windows 10 et 11 (64 bits), Linux, avec un lecteur de codes-barres USB si vous le souhaitez.", "Interface, documents et rapports en français ou en anglais, au choix de chaque utilisateur.", "Une connexion internet, même mobile, suffit : une opération coupée par le réseau se valide de nouveau sans être comptée deux fois."] if fr else ["Nhill Business: Windows 10 and 11 (64-bit), Linux (Debian 13, Ubuntu 24.04), Android 7 and later phones and tablets.", "Nhill POS: Windows 10 and 11 (64-bit), Linux, with a USB barcode scanner if you wish.", "Interface, documents and reports in English or French, as each user chooses.", "An Internet connection, even mobile, is enough: an operation interrupted by a dropout is confirmed again without being counted twice."]))}
+        {"".join(f"<li>{x}</li>" for x in (["Nhill Business : Windows 10 et 11 (64 bits), Linux (Debian 13, Ubuntu 24.04), téléphones et tablettes Android 7 ou plus récent.", "Nhill POS : Windows 10 et 11 (64 bits), Linux, avec un lecteur de codes-barres USB si vous le souhaitez.", "Interface, documents et rapports en français ou en anglais, au choix de chaque utilisateur.", "Une connexion internet, même mobile, suffit. Sans réseau, la caisse Nhill POS continue de vendre au ticket et envoie les ventes au retour de la connexion, sans jamais les compter deux fois."] if fr else ["Nhill Business: Windows 10 and 11 (64-bit), Linux (Debian 13, Ubuntu 24.04), Android 7 and later phones and tablets.", "Nhill POS: Windows 10 and 11 (64-bit), Linux, with a USB barcode scanner if you wish.", "Interface, documents and reports in English or French, as each user chooses.", "An Internet connection, even mobile, is enough. Without network, the Nhill POS till keeps selling receipts and sends the sales when the connection returns, never counting them twice."]))}
       </ul>
     </div>
     <figure class="apparait"><div class="tel-seul"><img src="{pre}assets/img/telephone-tableau-de-bord.webp" alt="{"Nhill Business au format téléphone" if fr else "Nhill Business on a phone-sized screen"}" width="390" height="844" loading="lazy"></div><figcaption style="text-align:center">{"Format téléphone." if fr else "Phone format."}</figcaption></figure>
@@ -652,39 +652,45 @@ def essai(lang):
     fr = lang == "fr"; t = T[lang]
     steps = ([("Votre demande", "Un e-mail suffit ; nous vous recontactons pour un premier échange."),
               ("La démonstration", "Sur vos produits, puis un accord d'essai simple : durée, confidentialité, données."),
-              ("La mise en route", "Installation, import du catalogue, formation : comptez une demi-journée."),
-              ("30 jours d'utilisation", "Un point par semaine et une assistance aux heures de travail."),
-              ("Le bilan", "Ce qui a marché, ce qui manque, et une proposition écrite si vous continuez.")] if fr else
+              ("La mise en route", "Nous saisissons vos produits et votre stock de départ, installons Nhill et formons vos vendeurs sur place : une demi-journée."),
+              ("30 jours d'utilisation", "Chaque semaine, un point avec vous et un comptage d'une sélection de produits, pour faire apparaître les ventes non enregistrées."),
+              ("Le bilan des écarts", "Un document écrit : écarts de caisse et de stock constatés, clôtures faites, et une proposition de formule si vous continuez.")] if fr else
              [("Your request", "An e-mail is enough; we get back to you for a first conversation."),
               ("The demo", "On your products, then a simple trial agreement: duration, confidentiality, data."),
-              ("Getting started", "Installation, catalogue import, training: allow half a day."),
-              ("30 days of use", "A check-in every week and support during working hours."),
-              ("The review", "What worked, what is missing, and a written proposal if you continue.")])
+              ("Getting started", "We enter your products and opening stock, install Nhill and train your sellers on site: half a day."),
+              ("30 days of use", "Every week, a check-in with you and a count of selected products, to reveal sales that were not recorded."),
+              ("The gap report", "A written document: cash and stock gaps found, closings done, and a plan proposal if you continue.")])
     inclus = ([("Les applications", "Nhill Business, et Nhill POS si vous avez une caisse, pendant toute la durée de l'essai."),
-               ("L'installation", "Sur vos ordinateurs et téléphones, avec l'import de votre catalogue de produits."),
+               ("L'installation", "Sur vos ordinateurs et téléphones, avec la saisie de vos produits et de votre stock de départ."),
+               ("Le bilan des écarts", "Un comptage hebdomadaire avec vous, puis un bilan écrit des écarts entre ventes, caisse et stock."),
+               ("Votre comptable", "Invité gratuitement pendant l'essai, pour consulter les journaux préparés par Nhill."),
                ("La formation", "Une formation de départ pour chaque personne qui utilisera Nhill, selon son rôle."),
                ("Le suivi", "Un point chaque semaine et une assistance joignable aux heures de travail."),
                ("Vos données", "À la fin, l'export complet de vos données, que vous continuiez ou non."),
                ("Aucun moyen de paiement", "Aucune carte ni aucun compte de paiement ne vous est demandé pour l'essai.")] if fr else
               [("The applications", "Nhill Business, and Nhill POS if you have a till, for the whole trial."),
-               ("Installation", "On your computers and phones, with the import of your product catalogue."),
+               ("Installation", "On your computers and phones, with your products and opening stock entered for you."),
+               ("The gap report", "A weekly count with you, then a written report of the gaps between sales, cash and stock."),
+               ("Your accountant", "Invited free of charge during the trial, to review the journals prepared by Nhill."),
                ("Training", "Initial training for each person who will use Nhill, according to their role."),
                ("Follow-up", "A check-in every week and support reachable during working hours."),
                ("Your data", "At the end, the full export of your data, whether you continue or not."),
                ("No payment method", "No card or payment account is asked of you for the trial.")])
     qa = ([("Est-ce vraiment gratuit ?", "Oui. Pendant l'essai, vous ne payez ni l'accès ni l'accompagnement, et aucun moyen de paiement ne vous est demandé."),
            ("Et après l'essai ?", "Vous décidez. Les conditions pour continuer vous sont présentées par écrit avant la fin de l'essai, avec la formule adaptée à votre entreprise. Vous ne payez qu'après avoir accepté une proposition, et vous gardez dans tous les cas l'export de vos données."),
-           ("Qui voit mes données ?", "Vous et les personnes que vous invitez. L'équipe Nhill ne lit pas vos factures, vos clients ni vos produits ; elle voit des chiffres globaux d'utilisation, et chaque consultation figure dans votre journal d'activité."),
-           ("Puis-je arrêter en cours de route ?", "Oui, à tout moment, en nous prévenant. Vous gardez l'export complet de vos données.")] if fr else
+           ("Qui voit mes données ?", "Vous et les personnes que vous invitez. L'équipe Nhill ne lit pas vos factures, vos clients ni vos produits ; elle voit des chiffres globaux d'utilisation, et chaque consultation figure dans votre journal d'activité. Vos données ne sont communiquées à une autorité que sur demande légale écrite, et nous vous en informons, sauf si la loi l'interdit."),
+           ("Puis-je arrêter en cours de route ?", "Oui, à tout moment, en nous prévenant. Vous gardez l'export complet de vos données."),
+           ("Et si je ne vois pas de différence ?", "Après votre premier mois payé, si votre caisse et votre stock ne sont pas plus clairs qu'avant, nous vous remboursons ce mois, jusqu'à 25 $.")] if fr else
           [("Is it really free?", "Yes. During the trial, you pay neither for access nor for support, and no payment method is asked of you."),
            ("And after the trial?", "You decide. The terms for continuing are presented to you in writing before the trial ends, with the plan suited to your business. You only pay after accepting a proposal, and you keep the export of your data in any case."),
-           ("Who sees my data?", "You and the people you invite. The Nhill team does not read your invoices, customers or products; it sees overall usage figures, and each consultation appears in your activity log."),
-           ("Can I stop along the way?", "Yes, at any time, by letting us know. You keep the full export of your data.")])
+           ("Who sees my data?", "You and the people you invite. The Nhill team does not read your invoices, customers or products; it sees overall usage figures, and each consultation appears in your activity log. Your data is disclosed to an authority only on a written legal request, and we inform you of it, unless the law forbids it."),
+           ("Can I stop along the way?", "Yes, at any time, by letting us know. You keep the full export of your data."),
+           ("What if I see no difference?", "After your first paid month, if your till and stock are not clearer than before, we refund that month, up to $25.")])
     mail_lines = (["le nom de votre entreprise et votre ville", "votre secteur d'activité", "le nombre de personnes qui utiliseront Nhill", "si vous avez une caisse au comptoir", "un numéro de téléphone ou WhatsApp, si vous préférez être rappelé"] if fr else
                   ["your business name and city", "your line of business", "the number of people who will use Nhill", "whether you have a till at the counter", "a phone or WhatsApp number, if you prefer a call back"])
-    body = head(lang, "", "Essayez Nhill gratuitement, accompagné, pendant 30 jours" if fr else "Try Nhill free, with support, for 30 days",
-                "Nous installons Nhill avec vous, à distance ou sur place à Kinshasa, importons vos produits, formons votre équipe et faisons le point avec vous chaque semaine. Vous ne payez rien et vous ne vous engagez à rien." if fr else
-                "We install Nhill with you, remotely or on site in Kinshasa, import your products, train your team and check in with you every week. You pay nothing and commit to nothing.",
+    body = head(lang, "", "Caisse au clair : essayez Nhill 30 jours, gratuitement et accompagné" if fr else "Clear till: try Nhill for 30 days, free and with support",
+                "Nous saisissons votre stock, formons vos vendeurs sur place à Kinshasa, faisons le point chaque semaine et vous remettons à la fin un bilan écrit des écarts de caisse et de stock. Vous ne payez rien et vous ne vous engagez à rien." if fr else
+                "We enter your stock, train your sellers on site in Kinshasa, check in every week and hand you, at the end, a written report of cash and stock gaps. You pay nothing and commit to nothing.",
                 f'<div class="actions" style="margin:30px 0 0"><a class="btn btn-plein" href="{mailto(t["trial_subject"])}">{t["trial"]}</a></div>') + f'''
 <section class="bloc" aria-labelledby="t-etapes">
   <div class="wrap">
@@ -702,7 +708,7 @@ def essai(lang):
   <div class="wrap deux">
     <div class="apparait">
       <h2 id="t-pourqui">{"Pour qui" if fr else "Who it is for"}</h2>
-      <p>{"Pour les indépendants, commerçants, entrepreneurs et PME qui vendent des produits ou des services, ont au moins un ordinateur ou un téléphone Android, et veulent mieux suivre leurs ventes, leur stock ou leur caisse : boutiques, quincailleries, dépôts, alimentation, prestataires de services, pharmacies (hors médicaments sur ordonnance)." if fr else "For freelancers, traders, entrepreneurs and SMEs who sell products or services, have at least one computer or Android phone, and want to track their sales, stock or till better: shops, hardware stores, warehouses, food, service providers, pharmacies (excluding prescription medicines)."}</p>
+      <p>{"Pour les propriétaires qui ne sont pas toujours derrière le comptoir : dépôts, pharmacies, quincailleries et boutiques avec vendeurs, commerces à plusieurs points de vente et PME. Il suffit d'un ordinateur à la caisse ; vous suivez tout depuis votre téléphone Android." if fr else "For owners who are not always behind the counter: depots, pharmacies, hardware stores and shops with sellers, businesses with several outlets and SMEs. A computer at the till is enough; you follow everything from your Android phone."}</p>
       <p><strong>{"Places limitées." if fr else "Limited places."}</strong> {"Pour bien accompagner chaque entreprise, nous n'en suivons qu'un petit nombre à la fois. En retour, nous vous demandons d'utiliser Nhill pour une partie réelle de votre activité, une personne référente disponible 20 à 30 minutes par semaine, et vos retours sur ce qui marche et ce qui manque." if fr else "To support each business well, we only follow a small number at a time. In return, we ask you to use Nhill for a real part of your business, a contact person available 20 to 30 minutes a week, and your feedback on what works and what is missing."}</p>
     </div>
     <div class="apparait">
@@ -732,7 +738,7 @@ def faq(lang):
                 ("Quel matériel faut-il ?", "Un ordinateur Windows 10 ou 11 (64 bits) ou Linux pour Nhill Business et Nhill POS ; Nhill Business fonctionne aussi sur téléphone et tablette Android 7 ou plus récent. Pour la caisse : une imprimante de tickets ou une imprimante classique, et, si vous le souhaitez, un lecteur de codes-barres USB."),
             ]),
             ("quotidien", "Au quotidien", [
-                ("Comment Nhill fonctionne-t-il avec ma connexion internet ?", "Nhill travaille en ligne : chaque vente est enregistrée en temps réel sur un serveur sécurisé, et vous suivez votre activité de partout, depuis l'ordinateur ou le téléphone. Une connexion mobile suffit. Si le réseau coupe pendant une vente, vous la validez de nouveau : elle n'est jamais comptée deux fois."),
+                ("Comment Nhill fonctionne-t-il avec ma connexion internet ?", "Nhill travaille en ligne : chaque vente est enregistrée sur un serveur sécurisé, et vous suivez votre activité de partout, depuis l'ordinateur ou le téléphone. Une connexion mobile suffit. Si le réseau coupe, la caisse continue de vendre au ticket : les ventes sont gardées sur la caisse et envoyées automatiquement au retour de la connexion, sans jamais être comptées deux fois. Les factures, les codes promotionnels et la clôture de la caisse attendent le retour du réseau."),
                 ("Peut-on travailler en plusieurs devises ?", "Oui. Chaque document a sa devise, parmi 36 devises désignées par leur code ISO 4217 : USD, EUR, GBP, CHF, XAF, XOF, CDF, NGN, KES, ZAR et d'autres. Les montants sont calculés exactement, sans arrondi caché, et le taux de change du jour est enregistré avec chaque document en devise."),
                 ("Les paiements Mobile Money sont-ils pris en charge ?", "Oui. Chaque paiement Mobile Money s'enregistre avec son montant et sa référence, sur un ticket de caisse ou une facture, à côté des espèces, de la carte, du virement et du chèque. Le rapport de clôture de caisse présente vos encaissements moyen par moyen."),
                 ("La caisse peut-elle faire une facture ?", "Oui. Pour chaque vente, le caissier choisit un ticket ou une facture A4 au nom du client. La facture est la même que celle de Nhill Business : même numérotation, mêmes mentions, même mise en page."),
@@ -759,7 +765,7 @@ def faq(lang):
                 ("What equipment do I need?", "A Windows 10 or 11 (64-bit) or Linux computer for Nhill Business and Nhill POS; Nhill Business also runs on Android 7 or later phones and tablets. For the till: a receipt printer or an ordinary printer, and, if you wish, a USB barcode scanner."),
             ]),
             ("day-to-day", "Day to day", [
-                ("How does Nhill work with my Internet connection?", "Nhill works online: every sale is recorded in real time on a secure server, and you follow your business from anywhere, on a computer or a phone. A mobile connection is enough. If the network drops during a sale, you confirm it again: it is never counted twice."),
+                ("How does Nhill work with my Internet connection?", "Nhill works online: every sale is recorded on a secure server, and you follow your business from anywhere, on a computer or a phone. A mobile connection is enough. If the network drops, the till keeps selling receipts: sales are kept on the till and sent automatically when the connection returns, never counted twice. Invoices, promo codes and closing the till wait for the network."),
                 ("Can I work in several currencies?", "Yes. Each document has its currency, among 36 currencies identified by their ISO 4217 code: USD, EUR, GBP, CHF, XAF, XOF, CDF, NGN, KES, ZAR and others. Amounts are computed exactly, with no hidden rounding, and the day's exchange rate is recorded with each document in a foreign currency."),
                 ("Are Mobile Money payments supported?", "Yes. Each Mobile Money payment is recorded with its amount and reference, on a receipt or an invoice, alongside cash, card, bank transfer and cheque. The till closing report shows your takings method by method."),
                 ("Can the till issue an invoice?", "Yes. For each sale, the cashier chooses a receipt or an A4 invoice in the customer's name. The invoice is the same as in Nhill Business: same numbering, same notices, same layout."),
