@@ -925,11 +925,19 @@ def legal(lang, key):
         title = "Conditions d'utilisation" if fr else "Terms of use"
     for _a, _b in LEGAL_REWORD:
         s = s.replace(_a, _b)
+    # Les pages publiques ne citent que les deux applications vendues.
+    s = re.sub(r"Nhill Business, Nhill POS (et|and) Nhill \w+", r"Nhill Business \1 Nhill POS", s)
     if "nhill.online" in re.sub(r"[a-z]+@nhill\.online", "", s):
         sys.exit(f"{key}/{lang} : mention du domaine nhill.online restante")
+    autres = set(re.findall(r"\bNhill [A-Z]\w+", s)) - {"Nhill Business", "Nhill POS", "Nhill Solution"}
+    if autres:
+        sys.exit(f"{key}/{lang} : nom à vérifier {sorted(autres)}")
     if "{{" in s:
         sys.exit(f"{key}/{lang} : lien non résolu")
-    maj = "Version du 10 décembre 2026" if fr else "Version of 10 December 2026"
+    if key == "mentions":
+        maj = "Version du 10 décembre 2026" if fr else "Version of 10 December 2026"
+    else:
+        maj = "Version du 22 décembre 2026" if fr else "Version of 22 December 2026"
     body = head(lang, "", title, "", f'<p class="maj">{maj}</p>') + f'\n<section class="bloc"><div class="wrap prose">\n{s}\n</div></section>'
     return title, title, body
 
