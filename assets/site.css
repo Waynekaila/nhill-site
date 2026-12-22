@@ -97,6 +97,26 @@ section{scroll-margin-top:80px}
 .tete{max-width:46em;margin-bottom:48px}
 .tete p{font-size:18.5px;color:var(--ardoise);margin:0}
 
+/* La vidéo : le bloc reste caché tant que son fichier n'est pas en ligne */
+.film:not(.prete){display:none}
+.film{background:var(--nuit);color:var(--blanc);padding:88px 0}
+.film .wrap{display:grid;grid-template-columns:.78fr 1.22fr;gap:56px;align-items:center}
+.film h2{color:var(--blanc)}
+.film p{color:#C7D6E2;font-size:18.5px;margin:0}
+.film .ecran{position:relative;border-radius:14px;overflow:hidden;background:var(--nuit-2);box-shadow:0 30px 60px -28px rgba(0,0,0,.65)}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.film .affiche{position:absolute;inset:0;width:100%;border:0;padding:0;cursor:pointer;color:#12143C;font-family:var(--sans);
+  background:radial-gradient(62% 80% at 34% 128%,rgba(170,186,240,.34) 0 64%,transparent 64.4%),linear-gradient(155deg,#F7F9F6,#E6EAF7 48%,#CDD6F4)}
+.film .affiche[hidden]{display:none}
+.film .accroche{position:absolute;left:0;right:0;top:14%;font-size:min(3.1vw,39px);font-weight:600;line-height:1.15;letter-spacing:-.025em}
+.film .accroche b{display:block;font-size:1.7em;font-weight:600;line-height:1.1;color:#2450E4}
+.film .onde{position:absolute;left:19.5%;top:68%;width:61%;transform:translateY(-50%);color:#2450E4}
+.film .lancer{position:absolute;left:50%;top:68%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;padding:13px 24px 13px 18px;border-radius:999px;background:var(--nuit);color:var(--blanc);font-size:17px;font-weight:600;line-height:1.2;white-space:nowrap;box-shadow:0 10px 24px -10px rgba(15,42,64,.7)}
+.film .affiche:hover .lancer{background:var(--nuit-2)}
+.film .affiche:focus-visible{outline-offset:-6px;border-radius:14px}
+@media (max-width:1020px){.film .wrap{grid-template-columns:1fr}.film .accroche{font-size:calc(6.2vw - 2px)}}
+@media (max-width:760px){.film{padding:60px 0}.film .wrap{gap:32px}}
+
 /* Avant / avec Nhill */
 .moments{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .moment{background:var(--blanc);border:1px solid var(--ligne);border-radius:var(--r);overflow:hidden}
