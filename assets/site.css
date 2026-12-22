@@ -57,11 +57,10 @@ h3{font-size:20px;line-height:1.3;font-weight:600;margin:0 0 8px;letter-spacing:
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
 .precis{font-size:14.5px;color:var(--ardoise);margin:0;max-width:36em}
 .precis strong{color:var(--encre);font-weight:600}
-.plateformes{display:flex;flex-wrap:wrap;gap:8px 18px;margin:36px 0 72px;padding:0;list-style:none;font:13px/1.4 var(--mono);color:var(--ardoise)}
-.plateformes li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--vert);margin-right:8px;vertical-align:2px}
 
 /* Signature : le ticket qui sort de l'imprimante */
 .caisse{position:relative;background:var(--nuit);border-radius:18px 18px 0 0;padding:26px 30px 26px;margin-top:6px}
+.hero .caisse{border-radius:18px;margin-bottom:56px}
 .caisse .bouche{height:14px;border-radius:7px;background:var(--nuit-2);box-shadow:inset 0 2px 4px rgba(0,0,0,.45);position:relative;z-index:2}
 .ticket{position:relative;z-index:1;margin:-7px auto 0;width:min(100%,344px);background:var(--blanc);color:#1d232c;
   font:12.4px/1.5 var(--mono);padding:22px 18px 30px;box-shadow:0 18px 36px rgba(8,22,36,.35);
@@ -83,7 +82,6 @@ h3{font-size:20px;line-height:1.3;font-weight:600;margin:0 0 8px;letter-spacing:
 .t-dgi .corps{display:grid;grid-template-columns:1fr 64px;gap:10px;align-items:start;font-size:11px;line-height:1.45}
 .t-dgi img{width:64px;height:64px;image-rendering:pixelated}
 .t-note{font-size:10.6px;color:#4b5563}
-.etiquette-exemple{margin:18px auto 0;width:min(100%,344px);font:12px/1.5 var(--mono);color:#B9C9D6}
 
 /* En-tête de page intérieure */
 .tete-page{padding:72px 0 64px;background:var(--brume);border-bottom:1px solid var(--ligne)}
@@ -134,7 +132,6 @@ section{scroll-margin-top:80px}
 .app .nom{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .app .nom img{width:40px;height:40px}
 .app .nom h3{margin:0}
-.app .nom span{font:12.5px/1.3 var(--mono);color:var(--ardoise)}
 .app .texte>p{font-size:18px;color:var(--ardoise);margin:0 0 22px}
 .liste{list-style:none;margin:0;padding:0}
 .liste li{position:relative;padding:9px 0 9px 26px;border-top:1px solid var(--ligne);font-size:16px}
@@ -145,7 +142,6 @@ section{scroll-margin-top:80px}
 .ecran-duo .tel{position:absolute;right:-14px;bottom:0;width:27%;border-radius:22px;border:6px solid var(--encre);overflow:hidden;box-shadow:0 20px 40px -12px rgba(15,42,64,.45);background:var(--encre)}
 .ecran-duo .tel img{border-radius:15px}
 figure{margin:0}
-figcaption{font:12.5px/1.5 var(--mono);color:var(--ardoise);margin-top:12px}
 .tel-seul{max-width:300px;margin:0 auto;border-radius:30px;border:8px solid var(--encre);overflow:hidden;box-shadow:0 24px 48px -16px rgba(15,42,64,.45);background:var(--encre)}
 .tel-seul img{border-radius:22px}
 
@@ -304,7 +300,6 @@ footer .bas p{margin:0 0 6px;max-width:70em}
   .hero .wrap,.app,.app.inverse,.norme,.final .wrap,.deux,.faq-groupes{grid-template-columns:1fr}
   .app.inverse .texte{order:0}
   .caisse{border-radius:18px;margin-bottom:56px}
-  .plateformes{margin-bottom:40px}
   .fonctions,.fonctions.quatre,.cartes,.notes,.communs{grid-template-columns:repeat(2,1fr)}
   .etapes{grid-template-columns:repeat(2,1fr);row-gap:30px}
   .final .actions,.final .mail{justify-content:flex-start;text-align:left}

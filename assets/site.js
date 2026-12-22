@@ -33,9 +33,6 @@
   // Vidéo : une affiche à cliquer, puis les commandes du navigateur
   var film = document.querySelector('.film video'), affiche = document.querySelector('.film .affiche');
   if (film && affiche) {
-    fetch(film.querySelector('source').src, { method: 'HEAD' }).then(function (r) {
-      if (r.ok) film.closest('.film').classList.add('prete');
-    }).catch(function () {});
     affiche.hidden = false;
     affiche.addEventListener('click', function () {
       affiche.hidden = true; film.focus();
