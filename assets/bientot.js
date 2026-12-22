@@ -77,8 +77,10 @@
 .b-points div:last-child{border-bottom:1px solid var(--ligne)}
 .b-points dt{font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.005em}
 .b-points dd{margin:6px 0 0;color:var(--ardoise)}
-.b-pied{grid-area:pied;margin:28px 0 0;font-size:15.5px;color:var(--ardoise)}
-.b-pied b{color:var(--encre);font-weight:600}
+.b-pied{grid-area:pied;display:flex;align-items:center;gap:12px;margin:28px 0 0 -2px;font-size:15.5px;line-height:1.4;color:var(--ardoise)}
+.b-pied img{flex:none;width:27px;height:44px}
+.b-pied p{margin:0}
+.b-pied b{color:#22392F;font-weight:600}
 @media (max-width:1020px){
   .b-scene{min-height:0}
   .b-corps{grid-template-columns:1fr;gap:36px;padding-top:16px;padding-bottom:60px}
@@ -93,6 +95,7 @@
   .b-compte{padding:18px 4px 16px;max-width:none}
   .b-compte span{font-size:13.5px}
   .b-bref{padding:56px 0 44px}
+  .b-pied{font-size:13.5px}
 }`;
 
   function reste() { return OUVERTURE - Date.now() - ecart; }
@@ -128,7 +131,7 @@
         '</div></section>' +
       '<section class="b-bref" aria-labelledby="b-bref"><div class="wrap"><div><h2 id="b-bref">' + T.h2 + '</h2><p class="chapo">' + T.bref + '</p></div>' +
         '<dl class="b-points">' + T.points.map(function (p) { return '<div><dt>' + p[0] + '</dt><dd>' + p[1] + '</dd></div>'; }).join('') + '</dl>' +
-        '<p class="b-contact">' + T.contact + '</p><p class="b-pied"><b>' + T.reed + '</b>, ' + T.lieu + '</p></div></section>';
+        '<p class="b-contact">' + T.contact + '</p><div class="b-pied"><img src="' + a + 'img/reed-mark.svg" alt="" width="27" height="44"><p><b>' + T.reed + '</b><br>' + T.lieu + '</p></div></div></section>';
     ici.parentNode.insertBefore(page, ici);
     html.classList.add('bientot');
     document.title = T.titre;
