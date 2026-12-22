@@ -335,6 +335,33 @@ def comparatif(lang):
     </table></div>'''
 
 # ------------------------------------------------------------------ contenus
+def film(lang):
+    """La vidéo de l'accueil. Une affiche en texte la couvre ; rien n'est chargé avant que le visiteur la lance."""
+    fr = lang == "fr"; v = ("" if fr else "../") + "assets/video/"
+    sous_titres = "" if fr else f'''
+        <track kind="subtitles" src="{v}sous-titres-en.vtt" srclang="en" label="English" default>'''
+    hauteurs = [4, 4, 4, 5, 6, 8, 7, 9, 8, 7, 12, 9, 13, 10, 14, 17, 18, 17, 14, 10, 18, 13, 17, 9, 8, 7, 9, 8, 7, 6, 5, 5, 4, 4, 4]
+    onde = "".join(f"M{6 + 12 * i} {20 - h}v{2 * h}" for i, h in enumerate(hauteurs))
+    return f'''<section class="film" aria-labelledby="t-film">
+  <div class="wrap">
+    <div>
+      <h2 id="t-film">{"Il manque 5&nbsp;000 francs, et personne ne sait pourquoi." if fr else "5,000 francs are missing, and nobody knows why."}</h2>
+      <p>{"En moins d'une minute, voyez comment Nhill retrouve l'erreur et protège la confiance entre une patronne et son caissier." if fr else "In under a minute, see how Nhill finds the error and protects the trust between an owner and her cashier."}</p>
+    </div>
+    <div class="ecran">
+      <video controls playsinline preload="none" width="1280" height="720" aria-label="{"Vidéo : Nhill, la caisse qui parle" if fr else "Film: Nhill, the till that talks"}">
+        <source src="{v}nhill-la-caisse-qui-parle.mp4" type="video/mp4">{sous_titres}
+        <a href="{v}nhill-la-caisse-qui-parle.mp4">{"Télécharger la vidéo" if fr else "Download the film"}</a>
+      </video>
+      <button type="button" class="affiche" hidden>
+        <span class="accroche">{"Et si votre caisse <b>parlait&nbsp;?</b>" if fr else "What if your till <b>could talk?</b>"}</span>
+        <svg class="onde" viewBox="0 0 420 40" aria-hidden="true"><path d="{onde}" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg>
+        <span class="lancer"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>{"Lire la vidéo" if fr else "Play the film"}</span>
+      </button>
+    </div>
+  </div>
+</section>'''
+
 def accueil(lang):
     fr = lang == "fr"; t = T[lang]; pre = "" if fr else "../"
     L = FILES[lang]
@@ -386,6 +413,8 @@ def accueil(lang):
     {ticket(lang)}
   </div>
 </section>
+
+{film(lang)}
 
 <section class="bloc bloc-brume" aria-labelledby="t-moments">
   <div class="wrap">
