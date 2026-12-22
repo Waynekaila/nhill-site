@@ -97,8 +97,7 @@ section{scroll-margin-top:80px}
 .tete{max-width:46em;margin-bottom:48px}
 .tete p{font-size:18.5px;color:var(--ardoise);margin:0}
 
-/* La vidéo : le bloc reste caché tant que son fichier n'est pas en ligne */
-.film:not(.prete){display:none}
+/* La vidéo */
 .film{background:var(--nuit);color:var(--blanc);padding:88px 0}
 .film .wrap{display:grid;grid-template-columns:.78fr 1.22fr;gap:56px;align-items:center}
 .film h2{color:var(--blanc)}
