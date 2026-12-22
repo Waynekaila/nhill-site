@@ -972,10 +972,10 @@ def main():
             (outdir / FILES[lang][key]).write_text(page(lang, key, title, desc, body, final), encoding="utf-8")
     nf = {"fr": ("Page introuvable", "Cette adresse ne correspond à aucune page du site.", "Retour à l'accueil")}
     body = head("fr", "", "Page introuvable", "Cette adresse ne correspond à aucune page du site Nhill.",
-                '<div class="actions" style="margin:28px 0 0"><a class="btn btn-plein" href="/nhill-site/">Retour à l\'accueil</a> <a class="btn btn-ligne" href="/nhill-site/en/" lang="en">English home page</a></div>')
+                '<div class="actions" style="margin:28px 0 0"><a class="btn btn-plein" href="/">Retour à l\'accueil</a> <a class="btn btn-ligne" href="/en/" lang="en">English home page</a></div>')
     p404 = page("fr", "accueil", "Page introuvable", "Page introuvable", body, False)
-    p404 = p404.replace('href="', 'href="/nhill-site/').replace('src="', 'src="/nhill-site/')
-    p404 = p404.replace('/nhill-site/mailto:', 'mailto:').replace('/nhill-site/#', '#').replace('/nhill-site//nhill-site/', '/nhill-site/')
+    # La page 404 s'affiche à n'importe quelle adresse : ses liens partent de la racine du domaine.
+    p404 = re.sub(r'(href|src)="(?!mailto:|#|/)', r'\1="/', p404)
     (ROOT / "404.html").write_text(p404, encoding="utf-8")
     print("pages générées")
 
