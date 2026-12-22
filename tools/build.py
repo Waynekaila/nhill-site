@@ -350,8 +350,8 @@ def film(lang):
     </div>
     <div class="ecran">
       <video controls playsinline preload="none" width="1280" height="720" aria-label="{"Vidéo : Nhill, la caisse qui parle" if fr else "Film: Nhill, the till that talks"}">
-        <source src="{v}nhill-la-caisse-qui-parle.mp4" type="video/mp4">{sous_titres}
-        <a href="{v}nhill-la-caisse-qui-parle.mp4">{"Télécharger la vidéo" if fr else "Download the film"}</a>
+        <source src="{v}nhill-la-caisse-qui-parle-voix.mp4" type="video/mp4">{sous_titres}
+        <a href="{v}nhill-la-caisse-qui-parle-voix.mp4">{"Télécharger la vidéo" if fr else "Download the film"}</a>
       </video>
       <button type="button" class="affiche" hidden>
         <span class="accroche">{"Et si votre caisse <b>parlait&nbsp;?</b>" if fr else "What if your till <b>could talk?</b>"}</span>
