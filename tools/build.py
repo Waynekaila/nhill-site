@@ -8,6 +8,7 @@ Les pages légales reprennent le texte du site du dépôt Nhill (website/src/pag
 donne avec NHILL_REPO (par défaut ../nhill).
 """
 import html, os, re, sys
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -956,6 +957,7 @@ def legal(lang, key):
     return title, title, body
 
 # ------------------------------------------------------------------ génération
+OUVERTURE = date(2027, 1, 4)  # jusque-là, l'accueil est couvert par la page d'ouverture (assets/bientot.js)
 BUILDERS = {"accueil": accueil, "fonctions": fonctions, "tarifs": tarifs, "essai": essai, "faq": faq, "contact": contact}
 
 def main():
@@ -969,7 +971,10 @@ def main():
             else:
                 title, desc, body = legal(lang, key)
                 final = False
-            (outdir / FILES[lang][key]).write_text(page(lang, key, title, desc, body, final), encoding="utf-8")
+            p = page(lang, key, title, desc, body, final)
+            if key == "accueil" and date.today() < OUVERTURE:
+                p = p.replace("<body>\n", f'<body>\n<script src="{"" if lang == "fr" else "../"}assets/bientot.js"></script>\n', 1)
+            (outdir / FILES[lang][key]).write_text(p, encoding="utf-8")
     nf = {"fr": ("Page introuvable", "Cette adresse ne correspond à aucune page du site.", "Retour à l'accueil")}
     body = head("fr", "", "Page introuvable", "Cette adresse ne correspond à aucune page du site Nhill.",
                 '<div class="actions" style="margin:28px 0 0"><a class="btn btn-plein" href="/">Retour à l\'accueil</a> <a class="btn btn-ligne" href="/en/" lang="en">English home page</a></div>')
